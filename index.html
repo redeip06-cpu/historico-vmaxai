@@ -13,193 +13,181 @@
       --text: #172b2b;
       --muted: #667781;
       --border: #dce5e7;
-      --white: #fff;
     }
     * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
     body {
-      margin: 0;
-      min-height: 100vh;
-      padding: 32px 18px;
-      background: linear-gradient(135deg, #eef5f3, #f5f7f9);
-      color: var(--text);
+      display: flex; flex-direction: column;
+      background: var(--bg); color: var(--text);
       font-family: Inter, Arial, sans-serif;
     }
-    .wrap { width: 100%; max-width: 760px; margin: 0 auto; }
-    .brand {
-      display: flex; align-items: center; gap: 12px;
-      margin: 0 0 24px;
+    header {
+      background: #fff; border-bottom: 1px solid var(--border);
+      padding: 12px 16px; flex: 0 0 auto;
     }
+    .top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
     .brand-mark {
-      width: 44px; height: 44px; border-radius: 13px;
-      display: grid; place-items: center;
-      color: white; background: var(--primary);
-      font-weight: 800; letter-spacing: -1px;
+      width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+      color: #fff; background: var(--primary); font-weight: 800;
     }
-    .brand-name { font-size: 14px; font-weight: 800; letter-spacing: .08em; }
-    .brand-sub { color: var(--muted); font-size: 12px; margin-top: 3px; }
-    .card {
-      background: var(--white); border: 1px solid var(--border);
-      border-radius: 18px; padding: 28px;
-      box-shadow: 0 12px 35px rgba(20, 50, 50, .07);
-    }
-    h1 { font-size: clamp(22px, 4vw, 29px); margin: 0 0 8px; }
-    .intro { color: var(--muted); line-height: 1.55; margin: 0 0 25px; }
-    .grid {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-    .field { display: flex; flex-direction: column; gap: 8px; }
-    label { font-size: 13px; font-weight: 700; }
-    input {
-      width: 100%; min-height: 47px; padding: 11px 12px;
-      border: 1px solid var(--border); border-radius: 10px;
-      background: #fff; color: var(--text); font: inherit;
-      outline: none;
+    .brand-name { font-size: 13px; font-weight: 800; letter-spacing: .08em; }
+    .brand-sub { color: var(--muted); font-size: 12px; }
+    form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    label { font-size: 12px; font-weight: 700; }
+    input[type="date"], input[type="time"] {
+      min-height: 40px; padding: 8px 10px; border: 1px solid var(--border);
+      border-radius: 8px; font: inherit; color: var(--text); background: #fff; outline: none;
     }
     input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(7,94,84,.10); }
-    .actions { display: flex; align-items: center; gap: 14px; margin-top: 25px; }
     button {
-      border: 0; border-radius: 10px; min-height: 48px;
-      padding: 0 22px; background: var(--primary); color: white;
-      font-size: 14px; font-weight: 700; cursor: pointer;
-      transition: background .15s ease, transform .15s ease;
+      border: 0; border-radius: 8px; min-height: 40px; padding: 0 20px;
+      background: var(--primary); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer;
     }
-    button:hover { background: var(--primary-dark); transform: translateY(-1px); }
-    button:disabled { opacity: .65; cursor: wait; transform: none; }
-    .hint { color: var(--muted); font-size: 12px; line-height: 1.45; }
-    .status {
-      display: none; margin-top: 18px; padding: 12px 14px;
-      border-radius: 10px; background: #edf7f5; color: var(--primary);
-      font-size: 13px;
+    button:hover { background: var(--primary-dark); }
+    button:disabled { opacity: .65; cursor: wait; }
+    .msg { color: #b3261e; font-size: 13px; margin-top: 8px; display: none; }
+    main { flex: 1 1 auto; position: relative; min-height: 0; }
+    iframe { width: 100%; height: 100%; border: 0; background: #fff; display: block; }
+    .loading {
+      position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+      background: rgba(255,255,255,.85); color: var(--primary); font-weight: 700; font-size: 14px;
     }
-    footer { text-align: center; color: #87969b; font-size: 11px; margin-top: 18px; }
+    .loading.on { display: flex; }
+    .empty {
+      position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+      padding: 24px; text-align: center; color: var(--muted);
+    }
+    select {
+      min-height: 40px; padding: 8px 10px; border: 1px solid var(--border);
+      border-radius: 8px; font: inherit; color: var(--text); background: #fff;
+    }
+    button.sec { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    button.sec:hover { background: #edf7f5; }
     @media (max-width: 560px) {
-      body { padding: 20px 12px; }
-      .card { padding: 21px 17px; }
-      .grid { grid-template-columns: 1fr; gap: 14px; }
-      .actions { align-items: stretch; flex-direction: column; }
+      select { width: 100%; }
+      .field { flex: 1 1 calc(50% - 10px); }
+      input[type="date"], input[type="time"] { width: 100%; }
       button { width: 100%; }
     }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <div class="brand">
+  <header>
+    <div class="top">
       <div class="brand-mark">V</div>
       <div>
         <div class="brand-name">VMAX AI</div>
-        <div class="brand-sub">Consulta de histórico de conversas</div>
+        <div class="brand-sub">Histórico de conversas</div>
       </div>
     </div>
 
-    <section class="card">
-      <h1>Histórico de conversas</h1>
-      <p class="intro">Selecione o período que deseja consultar. O resultado será aberto em uma nova aba.</p>
+    <!-- Filtros visíveis (só para o usuário). Os campos enviados ao n8n ficam no formulário oculto abaixo. -->
+    <form id="filtros" autocomplete="off">
+      <div class="field"><label for="dataInicial">Data inicial</label><input type="date" id="dataInicial" required></div>
+      <div class="field"><label for="horaInicial">Hora inicial</label><input type="time" id="horaInicial" required></div>
+      <div class="field"><label for="dataFinal">Data final</label><input type="date" id="dataFinal" required></div>
+      <div class="field"><label for="horaFinal">Hora final</label><input type="time" id="horaFinal" required></div>
+      <div class="field">
+        <label for="limite">Mostrar</label>
+        <select id="limite">
+          <option value="15" selected>15 últimas</option>
+          <option value="30">30 últimas</option>
+          <option value="50">50 últimas</option>
+          <option value="100">Todas (até 100)</option>
+        </select>
+      </div>
+      <button type="submit" id="aplicarBtn">Aplicar filtros</button>
+      <button type="button" id="maisBtn" class="sec">Carregar mais 15</button>
+    </form>
+    <div class="msg" id="msg"></div>
+  </header>
 
-      <form id="filtroForm" method="POST" target="_blank">
-        <div class="grid">
-          <div class="field">
-            <label for="dataInicial">Data inicial</label>
-            <input type="date" id="dataInicial" name="dataInicial" required>
-          </div>
-          <div class="field">
-            <label for="horaInicial">Hora inicial</label>
-            <input type="time" id="horaInicial" name="horaInicial" value="00:00" required>
-          </div>
-          <div class="field">
-            <label for="dataFinal">Data final</label>
-            <input type="date" id="dataFinal" name="dataFinal" required>
-          </div>
-          <div class="field">
-            <label for="horaFinal">Hora final</label>
-            <input type="time" id="horaFinal" name="horaFinal" value="23:59" required>
-          </div>
-        </div>
-
-        <div class="actions">
-          <button type="submit" id="consultarBtn">Consultar conversas</button>
-          <div class="hint">As datas e horários serão enviados ao n8n para realizar a consulta.</div>
-        </div>
-        <div class="status" id="status">Consulta enviada. O resultado será exibido na nova aba.</div>
-      </form>
-    </section>
-
-    <footer>VMAX AI · Consulta de conversas</footer>
+  <main>
+    <iframe name="resultado" id="resultado" title="Histórico de conversas"></iframe>
+    <div class="loading" id="loading">Carregando conversas…</div>
+    <div class="empty" id="empty">ID do contato não informado na URL.<br>Use: ?contactId=ID_DO_CONTATO</div>
   </main>
 
+  <!-- Formulário oculto: POST direto ao n8n, resposta exibida no iframe (sem fetch / sem CORS). -->
+  <form id="envio" method="POST" target="resultado" style="display:none">
+    <input type="hidden" name="contactId" id="f_contactId">
+    <input type="hidden" name="dataInicial" id="f_dataInicial">
+    <input type="hidden" name="dataFinal" id="f_dataFinal">
+    <input type="hidden" name="limite" id="f_limite">
+  </form>
+
   <script>
-    // COLE A URL DE PRODUÇÃO DO WEBHOOK DO N8N ABAIXO.
+    // URL do webhook do n8n. Em produção use a URL "/webhook/..." (não "/webhook-test/...").
     const WEBHOOK_URL = "https://n8n.vmax.ia.br/webhook-test/recebe-render";
 
-    const form = document.getElementById("filtroForm");
-    const dataInicial = document.getElementById("dataInicial");
-    const dataFinal = document.getElementById("dataFinal");
-    const horaInicial = document.getElementById("horaInicial");
-    const horaFinal = document.getElementById("horaFinal");
-    const botao = document.getElementById("consultarBtn");
-    const status = document.getElementById("status");
+    const $ = (id) => document.getElementById(id);
+    const contactId = new URLSearchParams(location.search).get("contactId");
 
-    // Preenche as datas com a data de hoje no fuso local do navegador.
-    const hoje = new Date();
-    const ano = hoje.getFullYear();
-    const mes = String(hoje.getMonth() + 1).padStart(2, "0");
-    const dia = String(hoje.getDate()).padStart(2, "0");
-    const hojeFormatado = `${ano}-${mes}-${dia}`;
-    dataInicial.value = hojeFormatado;
-    dataFinal.value = hojeFormatado;
+    // Data atual no fuso de Brasília -> "YYYY-MM-DD"
+    function hojeBrasilia(offsetDias = 0) {
+      const base = new Date(Date.now() + offsetDias * 86400000);
+      return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit"
+      }).format(base);
+    }
 
-    form.addEventListener("submit", function(event) {
-      if (!WEBHOOK_URL || WEBHOOK_URL === "COLE_AQUI_A_URL_DO_WEBHOOK") {
-        event.preventDefault();
-        alert("Configure a URL do webhook do n8n no arquivo index.html antes de publicar.");
-        return;
-      }
+    // Padrão: últimos 7 dias (de 00:00 de 7 dias atrás até 23:59 de hoje, horário de Brasília)
+    $("dataInicial").value = hojeBrasilia(-7);
+    $("horaInicial").value = "00:00";
+    $("dataFinal").value = hojeBrasilia(0);
+    $("horaFinal").value = "23:59";
 
-const inicio = new Date(
-  `${dataInicial.value}T${horaInicial.value}:00-03:00`
-).toISOString();
+    function mostrarErro(texto) {
+      const m = $("msg");
+      m.textContent = texto;
+      m.style.display = texto ? "block" : "none";
+    }
 
-const fim = new Date(
-  `${dataFinal.value}T${horaFinal.value}:59.080-03:00`
-).toISOString();
+    function consultar() {
+      mostrarErro("");
+      if (!contactId) { $("empty").style.display = "flex"; return; }
 
-// Remove os campos originais do formulário
-form.querySelectorAll('input').forEach(input => {
-  input.disabled = true;
-});
+      // Brasília = UTC-3 -> converte para ISO 8601 (UTC)
+      const inicio = new Date(`${$("dataInicial").value}T${$("horaInicial").value}:00.000-03:00`);
+      const fim = new Date(`${$("dataFinal").value}T${$("horaFinal").value}:59.999-03:00`);
 
-// Cria os campos com o formato Date-Time
-const campoInicial = document.createElement("input");
-campoInicial.type = "hidden";
-campoInicial.name = "dataInicial";
-campoInicial.value = inicio;
+      if (isNaN(inicio) || isNaN(fim)) { mostrarErro("Preencha todas as datas e horários."); return; }
+      if (inicio > fim) { mostrarErro("A data/hora inicial não pode ser posterior à final."); return; }
 
-const campoFinal = document.createElement("input");
-campoFinal.type = "hidden";
-campoFinal.name = "dataFinal";
-campoFinal.value = fim;
+      $("f_contactId").value = contactId;
+      $("f_dataInicial").value = inicio.toISOString();
+      $("f_dataFinal").value = fim.toISOString();
+      $("f_limite").value = $("limite").value;
 
-form.appendChild(campoInicial);
-form.appendChild(campoFinal);
+      const envio = $("envio");
+      envio.action = WEBHOOK_URL;
+      $("loading").classList.add("on");
+      $("aplicarBtn").disabled = true;
+      envio.submit();
+    }
 
-      if (inicio > fim) {
-        event.preventDefault();
-        alert("A data e hora inicial não podem ser posteriores à data e hora final.");
-        return;
-      }
-
-      form.action = WEBHOOK_URL;
-      botao.disabled = true;
-      botao.textContent = "Enviando consulta...";
-      status.style.display = "block";
-
-      // A aba de destino é aberta pelo próprio envio do formulário.
-      // O botão é reabilitado caso o usuário queira fazer outra consulta.
-      setTimeout(() => {
-        botao.disabled = false;
-        botao.textContent = "Consultar conversas";
-      }, 1800);
+    // Quando o iframe termina de carregar, libera o botão e some com o "carregando"
+    $("resultado").addEventListener("load", () => {
+      $("loading").classList.remove("on");
+      $("aplicarBtn").disabled = false;
     });
+
+    $("filtros").addEventListener("submit", (e) => { e.preventDefault(); consultar(); });
+
+    // Carregar mais: aumenta o limite em 15 (máx. 100) e consulta de novo
+    $("maisBtn").addEventListener("click", () => {
+      const sel = $("limite");
+      const novo = Math.min(Number(sel.value) + 15, 100);
+      if (![...sel.options].some(o => Number(o.value) === novo)) {
+        sel.add(new Option(`${novo} últimas`, novo));
+      }
+      sel.value = novo;
+      consultar();
+    });
+
+    // Consulta automática ao abrir (últimos 7 dias)
+    consultar();
   </script>
 </body>
 </html>
