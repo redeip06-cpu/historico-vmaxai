@@ -155,8 +155,13 @@
         return;
       }
 
-      const inicio = `${dataInicial.value}T${horaInicial.value}`;
-      const fim = `${dataFinal.value}T${horaFinal.value}`;
+      const inicio = new Date(
+        `${dataInicial.value}T${horaInicial.value}:00-03:00`
+        ).toISOString();
+
+      const fim = new Date(
+        `${dataFinal.value}T${horaFinal.value}:59.080-03:00`
+        ).toISOString();
 
       if (inicio > fim) {
         event.preventDefault();
