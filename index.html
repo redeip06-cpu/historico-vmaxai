@@ -90,6 +90,11 @@
       <div class="field"><label for="dataFinal">Data final</label><input type="date" id="dataFinal" required></div>
       <div class="field"><label for="horaFinal">Hora final</label><input type="time" id="horaFinal" required></div>
       <div class="field">
+        <div class="field" style="flex:1 1 180px">
+          <label for="busca">Palavra (opcional)</label>
+          <input type="search" id="busca" placeholder="Buscar nas conversas…"
+           style="min-height:40px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font:inherit;width:100%">
+        </div>
         <label for="limite">Mostrar</label>
         <select id="limite">
           <option value="15" selected>15 últimas</option>
@@ -112,6 +117,7 @@
 
   <!-- Formulário oculto: POST direto ao n8n, resposta exibida no iframe (sem fetch / sem CORS). -->
   <form id="envio" method="POST" target="resultado" style="display:none">
+    <input type="hidden" name="busca" id="f_busca">
     <input type="hidden" name="contactId" id="f_contactId">
     <input type="hidden" name="dataInicial" id="f_dataInicial">
     <input type="hidden" name="dataFinal" id="f_dataFinal">
@@ -160,6 +166,7 @@
       $("f_dataInicial").value = inicio.toISOString();
       $("f_dataFinal").value = fim.toISOString();
       $("f_limite").value = $("limite").value;
+      $("f_busca").value = $("busca").value.trim();
 
       const envio = $("envio");
       envio.action = WEBHOOK_URL;
