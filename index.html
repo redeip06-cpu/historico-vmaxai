@@ -155,13 +155,32 @@
         return;
       }
 
-      const inicio = new Date(
-        `${dataInicial.value}T${horaInicial.value}:00-03:00`
-        ).toISOString();
+const inicio = new Date(
+  `${dataInicial.value}T${horaInicial.value}:00-03:00`
+).toISOString();
 
-      const fim = new Date(
-        `${dataFinal.value}T${horaFinal.value}:59.080-03:00`
-        ).toISOString();
+const fim = new Date(
+  `${dataFinal.value}T${horaFinal.value}:59.080-03:00`
+).toISOString();
+
+// Remove os campos originais do formulário
+form.querySelectorAll('input').forEach(input => {
+  input.disabled = true;
+});
+
+// Cria os campos com o formato Date-Time
+const campoInicial = document.createElement("input");
+campoInicial.type = "hidden";
+campoInicial.name = "dataInicial";
+campoInicial.value = inicio;
+
+const campoFinal = document.createElement("input");
+campoFinal.type = "hidden";
+campoFinal.name = "dataFinal";
+campoFinal.value = fim;
+
+form.appendChild(campoInicial);
+form.appendChild(campoFinal);
 
       if (inicio > fim) {
         event.preventDefault();
