@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#075e54">
+  <title>VMAX | Histórico de conversas</title>
+  <style>
+    :root {
+      --primary: #075e54;
+      --primary-dark: #064c44;
+      --bg: #f3f6f7;
+      --text: #172b2b;
+      --muted: #667781;
+      --border: #dce5e7;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 32px 18px;
+      background: linear-gradient(135deg, #eef5f3, #f5f7f9);
+      color: var(--text);
+      font-family: Inter, Arial, sans-serif;
+    }
+    .wrap { width: 100%; max-width: 760px; margin: 0 auto; }
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+      margin: 0 0 24px;
+    }
+    .brand-mark {
+      width: 44px; height: 44px; border-radius: 13px;
+      display: grid; place-items: center;
+      color: white; background: var(--primary);
+      font-weight: 800; letter-spacing: -1px;
+    }
+    .brand-name { font-size: 14px; font-weight: 800; letter-spacing: .08em; }
+    .brand-sub { color: var(--muted); font-size: 12px; margin-top: 3px; }
+    .card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 18px; padding: 28px;
+      box-shadow: 0 12px 35px rgba(20, 50, 50, .07);
+    }
+    h1 { font-size: clamp(22px, 4vw, 29px); margin: 0 0 8px; }
+    .intro { color: var(--muted); line-height: 1.55; margin: 0 0 25px; }
+    .grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    label { font-size: 13px; font-weight: 700; }
+    input {
+      width: 100%; min-height: 47px; padding: 11px 12px;
+      border: 1px solid var(--border); border-radius: 10px;
+      background: #fff; color: var(--text); font: inherit;
+      outline: none;
+    }
+    input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(7,94,84,.10); }
+    .actions { display: flex; align-items: center; gap: 14px; margin-top: 25px; }
+    button {
+      border: 0; border-radius: 10px; min-height: 48px;
+      padding: 0 22px; background: var(--primary); color: white;
+      font-size: 14px; font-weight: 700; cursor: pointer;
+      transition: background .15s ease, transform .15s ease;
+    }
+    button:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    button:disabled { opacity: .65; cursor: wait; transform: none; }
+    .hint { color: var(--muted); font-size: 12px; line-height: 1.45; }
+    .status {
+      display: none; margin-top: 18px; padding: 12px 14px;
+      border-radius: 10px; background: #edf7f5; color: var(--primary);
+      font-size: 13px;
+    }
+    footer { text-align: center; color: #87969b; font-size: 11px; margin-top: 18px; }
+    @media (max-width: 560px) {
+      body { padding: 20px 12px; }
+      .card { padding: 21px 17px; }
+      .grid { grid-template-columns: 1fr; gap: 14px; }
+      .actions { align-items: stretch; flex-direction: column; }
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="brand">
+      <div class="brand-mark">V</div>
+      <div>
+        <div class="brand-name">VMAX AI</div>
+        <div class="brand-sub">Consulta de histórico de conversas</div>
+      </div>
+    </div>
+
+    <section class="card">
+      <h1>Histórico de conversas</h1>
+      <p class="intro">Selecione o período que deseja consultar. O resultado será aberto em uma nova aba.</p>
+
+      <form id="filtroForm" method="POST" target="_blank">
+        <div class="grid">
+          <div class="field">
+            <label for="dataInicial">Data inicial</label>
+            <input type="date" id="dataInicial" name="dataInicial" required>
+          </div>
+          <div class="field">
+            <label for="horaInicial">Hora inicial</label>
+            <input type="time" id="horaInicial" name="horaInicial" value="00:00" required>
+          </div>
+          <div class="field">
+            <label for="dataFinal">Data final</label>
+            <input type="date" id="dataFinal" name="dataFinal" required>
+          </div>
+          <div class="field">
+            <label for="horaFinal">Hora final</label>
+            <input type="time" id="horaFinal" name="horaFinal" value="23:59" required>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="consultarBtn">Consultar conversas</button>
+          <div class="hint">As datas e horários serão enviados ao n8n para realizar a consulta.</div>
+        </div>
+        <div class="status" id="status">Consulta enviada. O resultado será exibido na nova aba.</div>
+      </form>
+    </section>
+
+    <footer>VMAX AI · Consulta de conversas</footer>
+  </main>
+
+  <script>
+    // COLE A URL DE PRODUÇÃO DO WEBHOOK DO N8N ABAIXO.
+    const WEBHOOK_URL = "COLE_AQUI_A_URL_DO_WEBHOOK";
+
+    const form = document.getElementById("filtroForm");
+    const dataInicial = document.getElementById("dataInicial");
+    const dataFinal = document.getElementById("dataFinal");
+    const horaInicial = document.getElementById("horaInicial");
+    const horaFinal = document.getElementById("horaFinal");
+    const botao = document.getElementById("consultarBtn");
+    const status = document.getElementById("status");
+
+    // Preenche as datas com a data de hoje no fuso local do navegador.
+    const hoje = new Date();
+    const ano = hoje.getFullYear();
+    const mes = String(hoje.getMonth() + 1).padStart(2, "0");
+    const dia = String(hoje.getDate()).padStart(2, "0");
+    const hojeFormatado = `${ano}-${mes}-${dia}`;
+    dataInicial.value = hojeFormatado;
+    dataFinal.value = hojeFormatado;
+
+    form.addEventListener("submit", function(event) {
+      if (!WEBHOOK_URL || WEBHOOK_URL === "COLE_AQUI_A_URL_DO_WEBHOOK") {
+        event.preventDefault();
+        alert("Configure a URL do webhook do n8n no arquivo index.html antes de publicar.");
+        return;
+      }
+
+      const inicio = `${dataInicial.value}T${horaInicial.value}`;
+      const fim = `${dataFinal.value}T${horaFinal.value}`;
+
+      if (inicio > fim) {
+        event.preventDefault();
+        alert("A data e hora inicial não podem ser posteriores à data e hora final.");
+        return;
+      }
+
+      form.action = WEBHOOK_URL;
+      botao.disabled = true;
+      botao.textContent = "Enviando consulta...";
+      status.style.display = "block";
+
+      // A aba de destino é aberta pelo próprio envio do formulário.
+      // O botão é reabilitado caso o usuário queira fazer outra consulta.
+      setTimeout(() => {
+        botao.disabled = false;
+        botao.textContent = "Consultar conversas";
+      }, 1800);
+    });
+  </script>
+</body>
+</html>
