@@ -79,6 +79,7 @@
       <div>
         <div class="brand-name">VMAX AI</div>
         <div class="brand-sub">Histórico de conversas</div>
+        <div class="brand-sub" id="contatoInfo" style="font-weight:700;color:var(--text)"></div>
       </div>
     </div>
 
@@ -185,9 +186,28 @@
       sel.value = novo;
       consultar();
     });
+    const VALIDA_URL = "https://n8n.vmax.ia.br/webhook/valida-contato";
 
+async function validarContato() {
+  if (!contactId) { $("empty").style.display = "flex"; return false; }
+  try {
+    const r = await fetch(`${VALIDA_URL}?contactId=${encodeURIComponent(contactId)}`);
+    const d = await r.json();
+    if (!d.valido) {
+      mostrarErro("Contato não encontrado.");
+      $("aplicarBtn").disabled = true;
+      $("maisBtn").disabled = true;
+      return false;
+    }
+    $("contatoInfo").textContent = [d.nome, d.telefone].filter(Boolean).join(" · ");
+    return true;
+  } catch (e) {
+    mostrarErro("Não foi possível validar o contato. Tente novamente.");
+    return false;
+  }
+}
     // Consulta automática ao abrir (últimos 7 dias)
-    consultar();
+    validarContato().then(ok => { if (ok) consultar(); });
   </script>
 </body>
 </html>
